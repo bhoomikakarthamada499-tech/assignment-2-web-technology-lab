@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Application Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <section id="formView">
+    <header class="head">
+      <h1>Job Application Form</h1>
+      <p>Northwind Technologies &middot; Careers. Complete every section. Fields marked * are required.</p>
+      <ol class="progress" id="progress">
+        <li class="on">Personal</li><li>Position</li><li>Education</li><li>Experience</li><li>Skills &amp; documents</li>
+      </ol>
+    </header>
+
+    <form id="appForm" novalidate enctype="multipart/form-data">
+
+      <fieldset class="sec" data-step="0">
+        <legend>Personal details</legend>
+        <div class="row">
+          <div class="field"><label for="fullName">Full name *</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name"><span class="err" data-for="fullName"></span></div>
+          <div class="field"><label for="email">Email *</label>
+            <input type="email" id="email" name="email" autocomplete="email"><span class="err" data-for="email"></span></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="phone">Mobile number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="10 digits" autocomplete="tel"><span class="err" data-for="phone"></span></div>
+          <div class="field"><label for="dob">Date of birth *</label>
+            <input type="date" id="dob" name="dob"><span class="err" data-for="dob"></span></div>
+        </div>
+        <div class="row">
+          <div class="field"><span class="lbl">Gender *</span>
+            <label class="inline"><input type="radio" name="gender" value="Female"> Female</label>
+            <label class="inline"><input type="radio" name="gender" value="Male"> Male</label>
+            <label class="inline"><input type="radio" name="gender" value="Other"> Other</label>
+            <span class="err" data-for="gender"></span></div>
+          <div class="field"><label for="city">Current city *</label>
+            <input type="text" id="city" name="city"><span class="err" data-for="city"></span></div>
+        </div>
+        <div class="field"><label for="address">Address *</label>
+          <textarea id="address" name="address" rows="2"></textarea><span class="err" data-for="address"></span></div>
+      </fieldset>
+
+      <fieldset class="sec" data-step="1">
+        <legend>Position applied for</legend>
+        <div class="row">
+          <div class="field"><label for="position">Position *</label>
+            <select id="position" name="position"><option value="">Choose one</option>
+              <option>Frontend Developer</option><option>Backend Developer</option><option>Full Stack Developer</option>
+              <option>QA Engineer</option><option>UI/UX Designer</option><option>Data Analyst</option><option>Intern</option></select>
+            <span class="err" data-for="position"></span></div>
+          <div class="field"><label for="jobType">Employment type *</label>
+            <select id="jobType" name="jobType"><option value="">Choose one</option>
+              <option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option></select>
+            <span class="err" data-for="jobType"></span></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="salary">Expected salary (LPA)</label>
+            <input type="number" id="salary" name="salary" min="0" step="0.1"></div>
+          <div class="field"><label for="availability">Available to join from *</label>
+            <input type="date" id="availability" name="availability"><span class="err" data-for="availability"></span></div>
+        </div>
+        <div class="field"><span class="lbl">Willing to relocate?</span>
+          <label class="inline"><input type="radio" name="relocate" value="Yes" checked> Yes</label>
+          <label class="inline"><input type="radio" name="relocate" value="No"> No</label></div>
+      </fieldset>
+
+      <fieldset class="sec" data-step="2">
+        <legend>Education</legend>
+        <div id="eduRows"></div>
+        <span class="err" data-for="edu"></span>
+        <button type="button" class="link" id="addEdu">+ Add another qualification</button>
+      </fieldset>
+
+      <fieldset class="sec" data-step="3">
+        <legend>Work experience</legend>
+        <label class="inline"><input type="checkbox" id="fresher" name="fresher" value="1"> I am a fresher (no work experience)</label>
+        <div id="expWrap">
+          <div id="expRows"></div>
+          <span class="err" data-for="exp"></span>
+          <button type="button" class="link" id="addExp">+ Add another job</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="sec" data-step="4">
+        <legend>Skills &amp; documents</legend>
+        <div class="field"><label for="skillInput">Key skills * <small>(type a skill, press Enter)</small></label>
+          <div class="chips" id="chips"><input type="text" id="skillInput" placeholder="e.g. PHP, jQuery, MySQL"></div>
+          <input type="hidden" name="skills" id="skills"><span class="err" data-for="skills"></span></div>
+        <div class="row">
+          <div class="field"><label for="linkedin">LinkedIn / Portfolio URL</label>
+            <input type="url" id="linkedin" name="linkedin" placeholder="https://"><span class="err" data-for="linkedin"></span></div>
+          <div class="field"><label for="resume">Upload resume * <small>(PDF/DOC/DOCX, max 2 MB)</small></label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx"><span class="err" data-for="resume"></span></div>
+        </div>
+        <div class="field"><label for="why">Why should we hire you?</label>
+          <textarea id="why" name="why" rows="3" maxlength="500"></textarea></div>
+        <label class="inline decl"><input type="checkbox" name="declaration" value="1"> I declare that the information given is true to the best of my knowledge. *</label>
+        <span class="err" data-for="declaration"></span>
+      </fieldset>
+
+      <p class="formError" id="formError" role="alert"></p>
+      <button type="submit" id="submitBtn" class="btn">Submit application</button>
+    </form>
+  </section>
+
+  <section id="resultView" hidden>
+    <article class="card" id="printArea">
+      <div class="top">
+        <div><div class="stamp">Application received</div>
+          <h2 id="rName"></h2><p class="sub" id="rPos"></p></div>
+        <div class="meta">Ref <strong id="rRef"></strong><br><span id="rTime"></span></div>
+      </div>
+      <h3>Personal details</h3><dl id="rPersonal"></dl>
+      <h3>Position</h3><dl id="rPosition"></dl>
+      <h3>Education</h3><div id="rEdu"></div>
+      <h3>Work experience</h3><div id="rExp"></div>
+      <h3>Skills &amp; documents</h3><dl id="rDocs"></dl>
+      <p class="note">Declaration accepted. We will contact you by email within 5 working days.</p>
+    </article>
+    <div class="actions no-print">
+      <button type="button" id="printBtn" class="btn">Print application</button>
+      <button type="button" id="againBtn" class="btn ghost">New application</button>
+    </div>
+  </section>
+
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
